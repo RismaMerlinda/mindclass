@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Sparkles, LogIn, UserPlus, User, LogOut, LayoutDashboard } from 'lucide-react';
+import { Menu, X, LogIn, UserPlus, User, LogOut, LayoutDashboard } from 'lucide-react';
 
 export default function Navbar({ onSelectPlan, onNavigate, currentUser, onLogout }) {
     const [scrolled, setScrolled] = useState(false);
@@ -19,13 +19,13 @@ export default function Navbar({ onSelectPlan, onNavigate, currentUser, onLogout
     }, []);
 
     const navItems = [
-        { name: 'Home', href: '#home' },
-        { name: 'About', href: '#about' },
-        { name: 'Features', href: '#features' },
-        { name: 'How It Works', href: '#how-it-works' },
-        { name: 'Accessibility', href: '#accessibility' },
-        { name: 'Pricing', href: '#pricing' },
-        { name: 'Contact', href: '#contact' },
+        { name: 'Beranda', href: '#home' },
+        { name: 'Tentang', href: '#about' },
+        { name: 'Fitur', href: '#features' },
+        { name: 'Cara Kerja', href: '#how-it-works' },
+        { name: 'Aksesibilitas', href: '#accessibility' },
+        { name: 'Harga', href: '#pricing' },
+        { name: 'Kontak', href: '#contact' },
     ];
 
     const scrollToSection = (e, href) => {
@@ -52,8 +52,8 @@ export default function Navbar({ onSelectPlan, onNavigate, currentUser, onLogout
         <header
             className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
                 scrolled
-                    ? 'bg-white/95 backdrop-blur-md shadow-xs border-b border-slate-200/80 py-3'
-                    : 'bg-transparent py-4'
+                    ? 'bg-white/95 backdrop-blur-md shadow-xs border-b border-slate-200/80 py-2'
+                    : 'bg-transparent py-2.5'
             }`}
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -62,21 +62,20 @@ export default function Navbar({ onSelectPlan, onNavigate, currentUser, onLogout
                     <a
                         href="#home"
                         onClick={(e) => scrollToSection(e, '#home')}
-                        className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-xl p-1"
+                        className="flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-xl p-1"
                     >
-                        <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-sm shadow-blue-600/30 group-hover:bg-blue-700 transition-colors">
-                            <Sparkles className="w-5 h-5" />
-                        </div>
-                        <div className="flex flex-col">
-                            <div className="flex items-center gap-1.5">
-                                <span className="font-extrabold text-xl tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors">
-                                    MIND<span className="text-blue-600">CLASS</span>
-                                </span>
-                                <span className="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full border border-blue-200">
-                                    Adaptive CP
-                                </span>
-                            </div>
-                            <span className="text-[11px] text-slate-500 font-medium">Inclusive Learning Platform</span>
+                        <img
+                            src="/images/mindclass-logo.png"
+                            alt="Logo MINDCLASS"
+                            className="h-11 sm:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                        />
+                        <div className="hidden sm:flex flex-col">
+                            <span className="font-extrabold text-lg sm:text-xl tracking-tight leading-none text-slate-900 group-hover:text-blue-600 transition-colors">
+                                MIND<span className="text-blue-600">CLASS</span>
+                            </span>
+                            <span className="text-[11px] text-slate-500 font-medium mt-1">
+                                Platform Pembelajaran Inklusif
+                            </span>
                         </div>
                     </a>
 
@@ -87,7 +86,7 @@ export default function Navbar({ onSelectPlan, onNavigate, currentUser, onLogout
                                 key={item.name}
                                 href={item.href}
                                 onClick={(e) => scrollToSection(e, item.href)}
-                                className="px-3.5 py-2 text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-slate-100/70 rounded-xl transition-colors cursor-pointer"
+                                className="relative px-3.5 py-2 text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50/70 rounded-xl transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                             >
                                 {item.name}
                             </a>
@@ -104,7 +103,7 @@ export default function Navbar({ onSelectPlan, onNavigate, currentUser, onLogout
                                     className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-xl border border-blue-200/80 transition-all"
                                 >
                                     <LayoutDashboard className="w-3.5 h-3.5" />
-                                    <span>Dashboard</span>
+                                    <span>Dasbor</span>
                                 </button>
 
                                 <button
@@ -130,7 +129,7 @@ export default function Navbar({ onSelectPlan, onNavigate, currentUser, onLogout
                                 <button
                                     type="button"
                                     onClick={() => onNavigate('/login')}
-                                    className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-slate-700 hover:text-blue-600 hover:bg-slate-100 rounded-xl border border-slate-200 transition-all"
+                                    className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-slate-700 hover:text-blue-600 hover:bg-blue-50/60 hover:border-blue-200 rounded-full border border-slate-200 mc-btn-interactive cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                                 >
                                     <LogIn className="w-4 h-4 text-slate-500" />
                                     <span>Masuk</span>
@@ -138,7 +137,7 @@ export default function Navbar({ onSelectPlan, onNavigate, currentUser, onLogout
                                 <button
                                     type="button"
                                     onClick={() => onNavigate('/register')}
-                                    className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-sm shadow-blue-600/30 transition-all"
+                                    className="inline-flex items-center gap-1.5 px-5 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-full shadow-sm shadow-blue-600/30 mc-btn-interactive cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                                 >
                                     <UserPlus className="w-4 h-4" />
                                     <span>Daftar Guru</span>
@@ -184,7 +183,7 @@ export default function Navbar({ onSelectPlan, onNavigate, currentUser, onLogout
                                         className="flex items-center justify-center gap-2 w-full py-2.5 text-sm font-bold text-blue-700 bg-blue-50 rounded-xl border border-blue-200"
                                     >
                                         <LayoutDashboard className="w-4 h-4" />
-                                        Buka Dashboard ({currentUser.role})
+                                        Buka Dasbor ({currentUser.role === 'student' ? 'Siswa' : 'Guru'})
                                     </button>
                                     <button
                                         type="button"
@@ -200,7 +199,7 @@ export default function Navbar({ onSelectPlan, onNavigate, currentUser, onLogout
                                         className="flex items-center justify-center gap-2 w-full py-2.5 text-sm font-semibold text-red-600 bg-red-50 rounded-xl"
                                     >
                                         <LogOut className="w-4 h-4" />
-                                        Logout
+                                        Keluar
                                     </button>
                                 </>
                             ) : (

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 
 export default function Footer() {
     const scrollTo = (e, id) => {
@@ -19,18 +19,17 @@ export default function Footer() {
                         <a
                             href="#home"
                             onClick={(e) => scrollTo(e, '#home')}
-                            className="flex items-center gap-3 group"
+                            className="inline-flex items-center bg-white px-4 py-2 rounded-2xl shadow-sm hover:shadow-md transition-shadow group"
                         >
-                            <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-xs">
-                                <Sparkles className="w-5 h-5" />
-                            </div>
-                            <span className="font-extrabold text-2xl tracking-tight text-white">
-                                MIND<span className="text-blue-400">CLASS</span>
-                            </span>
+                            <img
+                                src="/images/mindclass-logo.png"
+                                alt="Logo MINDCLASS"
+                                className="h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                            />
                         </a>
 
                         <p className="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-sm">
-                            Platform pembelajaran berbasis Adaptive Game Generation dan Learning Access Verification untuk mendukung pendidikan inklusif bagi anak dengan Cerebral Palsy.
+                            Platform pembelajaran berbasis Generasi Game Adaptif dan Siklus Verifikasi Akses Belajar untuk mendukung pendidikan inklusif bagi anak dengan Cerebral Palsy.
                         </p>
 
                         <div className="flex items-center gap-2 pt-2">
@@ -38,7 +37,7 @@ export default function Footer() {
                                 <span
                                     key={social}
                                     className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-blue-600 text-slate-400 hover:text-white flex items-center justify-center text-xs font-semibold cursor-pointer transition-colors"
-                                    title={`MINDCLASS on ${social}`}
+                                    title={`MINDCLASS di ${social}`}
                                 >
                                     {social.charAt(0)}
                                 </span>
@@ -54,12 +53,12 @@ export default function Footer() {
                         <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
                             <li>
                                 <a href="#home" onClick={(e) => scrollTo(e, '#home')} className="hover:text-blue-400 transition-colors">
-                                    Home
+                                    Beranda
                                 </a>
                             </li>
                             <li>
                                 <a href="#about" onClick={(e) => scrollTo(e, '#about')} className="hover:text-blue-400 transition-colors">
-                                    About MINDCLASS
+                                    Tentang MINDCLASS
                                 </a>
                             </li>
                             <li>
@@ -69,17 +68,17 @@ export default function Footer() {
                             </li>
                             <li>
                                 <a href="#how-it-works" onClick={(e) => scrollTo(e, '#how-it-works')} className="hover:text-blue-400 transition-colors">
-                                    How It Works
+                                    Cara Kerja
                                 </a>
                             </li>
                             <li>
                                 <a href="#accessibility" onClick={(e) => scrollTo(e, '#accessibility')} className="hover:text-blue-400 transition-colors">
-                                    Accessibility Methods
+                                    Metode Aksesibilitas
                                 </a>
                             </li>
                             <li>
                                 <a href="#pricing" onClick={(e) => scrollTo(e, '#pricing')} className="hover:text-blue-400 transition-colors">
-                                    Pricing &amp; Paket
+                                    Harga &amp; Paket
                                 </a>
                             </li>
                             <li>

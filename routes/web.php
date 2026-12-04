@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ContactMessageController;
+use App\Http\Controllers\DemoTrialController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TeacherStudentController;
 use Illuminate\Support\Facades\Route;
@@ -16,6 +17,13 @@ Route::prefix('api')->group(function () {
     Route::post('/contact-messages', [ContactMessageController::class, 'store']);
     Route::post('/contact', [ContactMessageController::class, 'store']);
     Route::get('/contact-messages', [ContactMessageController::class, 'index']);
+
+    // One-Time Free Demo Simulation Gate
+    Route::prefix('demo')->group(function () {
+        Route::post('/start', [DemoTrialController::class, 'start']);
+        Route::post('/complete', [DemoTrialController::class, 'complete']);
+        Route::get('/status', [DemoTrialController::class, 'status']);
+    });
 
     // Authentication Routes
     Route::prefix('auth')->group(function () {

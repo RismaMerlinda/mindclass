@@ -93,8 +93,12 @@ export default function Login({ onNavigate, onLoginSuccess }) {
 
                 {/* Logo Header */}
                 <div className="text-center">
-                    <div className="inline-flex w-11 h-11 rounded-xl bg-blue-600 items-center justify-center text-white shadow-xs mb-3">
-                        <Sparkles className="w-5 h-5" />
+                    <div className="inline-flex justify-center mb-3">
+                        <img
+                            src="/images/mindclass-logo.png"
+                            alt="Logo MINDCLASS"
+                            className="h-16 w-auto object-contain"
+                        />
                     </div>
                     <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                         Masuk ke MIND<span className="text-blue-600">CLASS</span>

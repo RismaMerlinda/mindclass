@@ -10,7 +10,7 @@
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
     --font-heading: 'Outfit', ui-sans-serif, system-ui, sans-serif;
-    
+
     /* Modern Blue Palette */
     --color-brand-50: #eff6ff;
     --color-brand-100: #dbeafe;
@@ -22,10 +22,21 @@
     --color-brand-700: #1d4ed8;
     --color-brand-800: #1e40af;
     --color-brand-900: #1e3a8a;
+
+    /* Harmonious Inclusive Pastel Accents */
+    --color-pastel-sky: #e0f2fe;
+    --color-pastel-mint: #d1fae5;
+    --color-pastel-lavender: #ede9fe;
+    --color-pastel-sun: #fef3c7;
+    --color-pastel-peach: #ffedd5;
 }
 
 html {
     scroll-behavior: smooth;
+}
+
+h1, h2, h3, .font-heading {
+    font-family: var(--font-heading);
 }
 
 /* Custom subtle scrollbar */
@@ -42,4 +53,286 @@ html {
 }
 ::-webkit-scrollbar-thumb:hover {
     background: #94a3b8;
+}
+
+/* ============================================================
+   MINDCLASS Calming & Inclusive Animation System
+   Gentle easing, no strobing, full prefers-reduced-motion support
+   ============================================================ */
+
+@keyframes mcFloat {
+    0%, 100% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, -8px, 0);
+    }
+}
+
+@keyframes mcFloatSlow {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(0, -10px, 0) rotate(1.5deg);
+    }
+}
+
+@keyframes mcFloatReverse {
+    0%, 100% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, 7px, 0);
+    }
+}
+
+@keyframes mcWave {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    20% {
+        transform: rotate(-18deg);
+    }
+    40% {
+        transform: rotate(12deg);
+    }
+    60% {
+        transform: rotate(-16deg);
+    }
+    80% {
+        transform: rotate(8deg);
+    }
+}
+
+@keyframes mcBlink {
+    0%, 92%, 100% {
+        transform: scaleY(1);
+    }
+    96% {
+        transform: scaleY(0.08);
+    }
+}
+
+@keyframes mcCelebrateBounce {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    40% {
+        transform: translate3d(0, -10px, 0) scale(1.04);
+    }
+    70% {
+        transform: translate3d(0, -3px, 0) scale(1.01);
+    }
+}
+
+@keyframes mcHeadTilt {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(-4deg);
+    }
+}
+
+@keyframes mcFadeUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes mcPopIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.94) translate3d(0, 6px, 0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translate3d(0, 0, 0);
+    }
+}
+
+@keyframes mcSoundWave {
+    0%, 100% {
+        transform: scaleY(0.45);
+    }
+    50% {
+        transform: scaleY(1);
+    }
+}
+
+@keyframes mcTwinkle {
+    0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.92);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes mcCursorStar {
+    0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+    }
+    40% {
+        opacity: 0.9;
+        transform: translate(-50%, calc(-50% - 6px)) scale(1.05) rotate(25deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, calc(-50% - 18px)) scale(0.35) rotate(60deg);
+    }
+}
+
+.mc-cursor-star {
+    animation: mcCursorStar 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform, opacity;
+}
+
+.mc-float {
+    animation: mcFloat 5s ease-in-out infinite;
+    will-change: transform;
+}
+
+.mc-float-slow {
+    animation: mcFloatSlow 6.5s ease-in-out infinite;
+    will-change: transform;
+}
+
+.mc-float-reverse {
+    animation: mcFloatReverse 5.8s ease-in-out infinite;
+    will-change: transform;
+}
+
+.mc-wave-arm {
+    transform-box: fill-box;
+    transform-origin: 82% 72%;
+    animation: mcWave 1.8s ease-in-out infinite;
+}
+
+.mc-eye-blink {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mcBlink 4.8s ease-in-out infinite;
+}
+
+.mc-celebrate {
+    animation: mcCelebrateBounce 1.1s ease-in-out 2;
+}
+
+.mc-encourage-tilt {
+    transform-origin: center bottom;
+    animation: mcHeadTilt 2.4s ease-in-out infinite;
+}
+
+.mc-fade-up {
+    animation: mcFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mc-pop-in {
+    animation: mcPopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mc-twinkle {
+    animation: mcTwinkle 4s ease-in-out infinite;
+}
+
+.mc-sound-bar {
+    transform-origin: center bottom;
+    animation: mcSoundWave 1.1s ease-in-out infinite;
+}
+
+/* Scroll Reveal Helper */
+.mc-reveal {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mc-reveal.mc-reveal-left {
+    transform: translate3d(-16px, 0, 0);
+}
+
+.mc-reveal.mc-reveal-right {
+    transform: translate3d(16px, 0, 0);
+}
+
+.mc-reveal.mc-reveal-scale {
+    transform: scale(0.96);
+}
+
+.mc-reveal.mc-reveal-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Micro-interaction helpers */
+.mc-btn-interactive {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.mc-btn-interactive:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+.mc-btn-interactive:active:not(:disabled) {
+    transform: translateY(0) scale(0.985);
+}
+.mc-btn-interactive:active:not(:disabled) svg {
+    transform: scale(0.9) rotate(-6deg);
+}
+
+.mc-card-lift {
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
+}
+.mc-card-lift:hover {
+    transform: translateY(-4px);
+}
+
+/* Accessibility: Strict Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .mc-float,
+    .mc-float-slow,
+    .mc-float-reverse,
+    .mc-wave-arm,
+    .mc-eye-blink,
+    .mc-celebrate,
+    .mc-encourage-tilt,
+    .mc-fade-up,
+    .mc-pop-in,
+    .mc-twinkle,
+    .mc-sound-bar,
+    .mc-cursor-star {
+        animation: none !important;
+    }
+
+    .mc-reveal,
+    .mc-reveal.mc-reveal-left,
+    .mc-reveal.mc-reveal-right,
+    .mc-reveal.mc-reveal-scale {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .mc-btn-interactive,
+    .mc-card-lift {
+        transition: background-color 0.15s ease, border-color 0.15s ease !important;
+    }
+    .mc-btn-interactive:hover:not(:disabled),
+    .mc-btn-interactive:active:not(:disabled),
+    .mc-btn-interactive:active:not(:disabled) svg,
+    .mc-card-lift:hover {
+        transform: none !important;
+    }
 }

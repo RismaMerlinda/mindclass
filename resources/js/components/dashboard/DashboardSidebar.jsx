@@ -47,14 +47,13 @@ export default function DashboardSidebar({
                         onClick={() => onNavigate('/')}
                         className="flex items-center gap-2.5 group focus:outline-none cursor-pointer"
                     >
-                        <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-xs group-hover:bg-blue-700 transition-colors shrink-0">
-                            <Sparkles className="w-5 h-5" />
-                        </div>
+                        <img
+                            src="/images/mindclass-logo.png"
+                            alt="Logo MINDCLASS"
+                            className={`${isCollapsed ? 'h-8' : 'h-10'} w-auto object-contain shrink-0 transition-transform group-hover:scale-105`}
+                        />
                         {!isCollapsed && (
                             <div className="text-left">
-                                <span className="font-bold text-base text-slate-900 tracking-tight block">
-                                    MIND<span className="text-blue-600">CLASS</span>
-                                </span>
                                 <span className="text-[10px] font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">
                                     Teacher Workspace
                                 </span>

@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { Send, CheckCircle2, AlertCircle, Loader2, Mail, User, BookOpen, MessageSquare, MapPin, Phone, Clock } from 'lucide-react';
+import { Send, CheckCircle2, AlertCircle, Loader2, Mail, User, BookOpen, MessageSquare, MapPin, Phone } from 'lucide-react';
+import Reveal from './common/Reveal';
+import Mascot from './common/Mascot';
+import FloatingEduShapes from './common/FloatingEduShapes';
 
 export default function Contact({ prefilledSubject }) {
     const [formData, setFormData] = useState({
@@ -126,26 +129,46 @@ export default function Contact({ prefilledSubject }) {
     };
 
     return (
-        <section id="contact" className="py-20 lg:py-28 bg-[#F8FAFC] relative border-t border-slate-200">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="contact" className="py-20 lg:py-24 bg-white relative border-t border-slate-200 overflow-hidden">
+            <FloatingEduShapes variant="contact" />
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 {/* Header */}
-                <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider">
+                <Reveal className="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider">
                         Hubungi Kami
                     </div>
                     <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                        Konsultasi &amp; Uji Coba Implementasi MINDCLASS
+                        Siap Hadirkan Kelas Inklusif?{' '}
+                        <span className="text-blue-600">Yuk Konsultasi Bersama Tim Kami!</span>
                     </h2>
                     <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-                        Tertarik menerapkan sistem pembelajaran adaptif untuk SLB atau sekolah inklusi Anda?
-                        Kirimkan pertanyaan atau permohonan demo kepada tim kami.
+                        Tertarik menerapkan pembelajaran adaptif untuk SLB, sekolah inklusi, atau pendampingan anak di rumah? Kirimkan pertanyaan atau permohonan demo kepada kami.
                     </p>
-                </div>
+                </Reveal>
 
                 <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-                    {/* Left Column: Direct Contact Info & Assurance */}
-                    <div className="lg:col-span-5 space-y-5">
-                        <div className="bg-white rounded-2xl p-7 sm:p-8 border border-slate-200 shadow-xs space-y-6">
+                    {/* Left Column: Welcoming Mascot + Direct Contact Info */}
+                    <Reveal direction="left" className="lg:col-span-5 space-y-5">
+                        {/* Welcoming Mascot Card */}
+                        <div className="bg-gradient-to-r from-sky-50 to-blue-50/80 border border-blue-200/80 rounded-2xl p-4 flex items-center gap-4 shadow-xs">
+                            <Mascot
+                                mood={submitSuccess ? 'celebrating' : 'welcoming'}
+                                size="sm"
+                                label="Mindi menyambut pesan Anda"
+                            />
+                            <div className="text-left">
+                                <div className="text-xs font-extrabold text-blue-700">
+                                    {submitSuccess ? 'Terima kasih! Pesan diterima' : 'Halo! Mindi & Tim Siap Membantu'}
+                                </div>
+                                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                                    {submitSuccess
+                                        ? 'Tim pendidik inklusif kami akan segera menghubungi sekolah atau keluarga Anda.'
+                                        : 'Jangan ragu bertanya tentang penyesuaian metode akses untuk siswa di sekolah Anda.'}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-xs space-y-6">
                             <h3 className="text-lg sm:text-xl font-bold text-slate-900">
                                 Kantor &amp; Layanan Pengembang
                             </h3>
@@ -190,22 +213,14 @@ export default function Contact({ prefilledSubject }) {
                                 </div>
                             </div>
                         </div>
-
-                        {/* Database Live Integration Notice */}
-                        <div className="p-4 bg-white border border-slate-200 rounded-xl flex items-center gap-3 text-xs text-slate-700 shadow-xs">
-                            <Clock className="w-5 h-5 text-blue-600 shrink-0" />
-                            <span>
-                                <strong>Integrasi Database MySQL Aktif:</strong> Setiap pesan yang dikirim langsung tersimpan di tabel <code className="font-mono bg-slate-100 px-1.5 py-0.5 rounded border text-blue-700">contact_messages</code>.
-                            </span>
-                        </div>
-                    </div>
+                    </Reveal>
 
                     {/* Right Column: The Contact Form */}
-                    <div className="lg:col-span-7">
-                        <div className="bg-white rounded-2xl p-7 sm:p-8 border border-slate-200 shadow-xs">
+                    <Reveal direction="right" delay={80} className="lg:col-span-7">
+                        <div className="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-xs">
                             {/* Success Alert Banner */}
                             {submitSuccess && (
-                                <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded-xl">
+                                <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded-xl mc-pop-in">
                                     <div className="flex items-start gap-3">
                                         <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                                         <div className="space-y-1 text-left">
@@ -231,7 +246,7 @@ export default function Contact({ prefilledSubject }) {
 
                             {/* Error Alert Banner */}
                             {generalError && (
-                                <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3 text-left">
+                                <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3 text-left mc-pop-in">
                                     <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
                                     <div className="text-xs text-red-800">
                                         <div className="font-bold">Gagal Mengirimkan Formulir</div>
@@ -370,16 +385,16 @@ export default function Contact({ prefilledSubject }) {
                                     <button
                                         type="submit"
                                         disabled={isSubmitting}
-                                        className="w-full py-3 px-6 rounded-xl font-bold text-xs sm:text-sm text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:bg-blue-400 disabled:cursor-not-allowed shadow-xs hover:shadow flex items-center justify-center gap-2 transition-all cursor-pointer"
+                                        className="group w-full py-3.5 px-6 rounded-full font-bold text-xs sm:text-sm text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:bg-blue-400 disabled:cursor-not-allowed shadow-[0_4px_0_0_#1d4ed8] hover:shadow-[0_6px_0_0_#1e40af] flex items-center justify-center gap-2 mc-btn-interactive cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300"
                                     >
                                         {isSubmitting ? (
                                             <>
                                                 <Loader2 className="w-4 h-4 animate-spin" />
-                                                <span>Sedang Menyimpan ke MySQL Database...</span>
+                                                <span>Sedang Mengirim Pesan...</span>
                                             </>
                                         ) : (
                                             <>
-                                                <Send className="w-4 h-4" />
+                                                <Send className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                                                 <span>Kirim Pesan Sekarang</span>
                                             </>
                                         )}
@@ -391,7 +406,7 @@ export default function Contact({ prefilledSubject }) {
                                 </div>
                             </form>
                         </div>
-                    </div>
+                    </Reveal>
                 </div>
             </div>
         </section>

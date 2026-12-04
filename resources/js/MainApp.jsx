@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { Sparkles } from 'lucide-react';
+import MascotLoader from './components/common/MascotLoader';
 
 // Public Landing Page Components
 import Navbar from './components/Navbar';
@@ -21,6 +21,8 @@ import ResetPassword from './components/auth/ResetPassword';
 import Profile from './components/profile/Profile';
 import TeacherDashboard from './components/dashboard/TeacherDashboard';
 import StudentLearning from './components/dashboard/StudentLearning';
+import DemoPage from './components/DemoPage';
+import CursorSparkles from './components/common/CursorSparkles';
 
 export default function MainApp() {
     const [currentPath, setCurrentPath] = useState(window.location.pathname);
@@ -93,16 +95,7 @@ export default function MainApp() {
 
     // Show initial session loader for protected/auth routes on reload
     if (authLoading && currentPath !== '/' && !currentPath.startsWith('/#')) {
-        return (
-            <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
-                <div className="flex flex-col items-center gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center animate-pulse shadow-lg shadow-blue-600/25">
-                        <Sparkles className="w-6 h-6" />
-                    </div>
-                    <span className="text-xs font-bold text-slate-500">Memverifikasi sesi MINDCLASS...</span>
-                </div>
-            </div>
-        );
+        return <MascotLoader label="Memverifikasi sesi MINDCLASS..." />;
     }
 
     // 1. Login Page
@@ -134,6 +127,16 @@ export default function MainApp() {
     // 4. Reset Password Page
     if (currentPath === '/reset-password') {
         return <ResetPassword onNavigate={navigate} />;
+    }
+
+    // 4.5. Dedicated One-Time Free Simulation Demo Page
+    if (currentPath === '/demo') {
+        return (
+            <>
+                <CursorSparkles />
+                <DemoPage onNavigate={navigate} currentUser={currentUser} onLogout={handleLogout} />
+            </>
+        );
     }
 
     // 5. User Profile Page (Protected)
@@ -193,6 +196,7 @@ export default function MainApp() {
     // 8. Default: Landing Page & Public Information (Feature 1 preserved 100%)
     return (
         <div className="min-h-screen flex flex-col font-sans antialiased text-slate-800 bg-[#F8FAFC]">
+            <CursorSparkles />
             <Navbar
                 onSelectPlan={handleSelectPlan}
                 onNavigate={navigate}
@@ -201,8 +205,8 @@ export default function MainApp() {
             />
 
             <main className="flex-1">
-                <Hero />
-                <About />
+                <Hero onNavigate={navigate} />
+                <About onNavigate={navigate} />
                 <Features />
                 <HowItWorks />
                 <Accessibility />

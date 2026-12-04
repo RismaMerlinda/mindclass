@@ -92,6 +92,13 @@ export default function RegisterTeacher({ onNavigate, onRegisterSuccess }) {
 
                 {/* Header */}
                 <div className="text-center">
+                    <div className="flex justify-center mb-3">
+                        <img
+                            src="/images/mindclass-logo.png"
+                            alt="Logo MINDCLASS"
+                            className="h-16 w-auto object-contain"
+                        />
+                    </div>
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-3">
                         <Sparkles className="w-3.5 h-3.5 text-blue-600" />
                         Pendaftaran Guru &amp; Terapis
